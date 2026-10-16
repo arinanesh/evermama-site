@@ -21,7 +21,7 @@
      wallpaper — sections now announce themselves by tone change.
 
      Kept faintly warm (#fdfcfa, not #ffffff) on purpose: the screenshots
-     and the painted hero are cream-grounded, and a pure-white page makes
+     and the hero photo are cream-grounded, and a pure-white page makes
      their backgrounds read as dirty gray by comparison. */
   --page: #fdfcfa;
   /* band: the app's page cream, now doing section-striping duty. Every
@@ -46,11 +46,13 @@
      closing CTA). #d8c9b6 on --ink is 8.05:1. */
   --on-ink: #fbf7f2;
   --on-ink-muted: #d8c9b6;
-  /* sage: the deepened anytime-accent (~5:1). On the site this token is
+  /* sage: the deepened anytime-accent, mirroring the app's
+     windows.anytime.accent #536e45 (its old value #5d7a4d measured
+     4.44:1 on cream, under the AA floor). On the site this token is
      text-only (.contact-status.ok), so it tracks the readable tier; the
      app keeps a separate accent.sage #a8c092 for illustration fills
      where contrast doesn't apply. */
-  --sage: #5d7a4d;
+  --sage: #536e45;
   /* terracotta: ~5.8:1 on the near-white page — carries the cream-on-
      terracotta form button, the badge-note link, the focus border
      on inputs, and the error status. */
@@ -64,7 +66,7 @@
   --morning: #2e6e7a;
   --afternoon: #9c4838;
   --evening: #5a4e80;
-  --anytime: #5d7a4d;
+  --anytime: #536e45;
 
   /* shadow-card: 14% alpha — mirrors the app's shadows.card in
      ui/tokens/index.ts. The 6% the spec originally specified rendered
@@ -310,7 +312,7 @@ h2 {
   text-align: center;
 }
 
-/* The welcome-room scene, mirroring the app's first screen: the painting
+/* The welcome-room scene, mirroring the app's first screen: the photo
    runs the width of the column and melts into the page through a
    gradient rather than ending on a hard edge, so the top of the page
    reads as one warm room instead of a picture pasted above text. The
@@ -322,10 +324,10 @@ h2 {
   border-radius: 22px;
   overflow: hidden;
 }
-/* No CSS crop. The painted scenes put the mother and child near the
+/* No CSS crop. The app's scenes put the mother and child near the
    vertical middle, so any fixed-height `object-fit: cover` band takes
    their heads off. `intro-hero.png` is instead pre-cropped in the asset
-   itself (1080x520 — empty ceiling and foreground floor trimmed, whole
+   itself (1080x560 — empty ceiling and foreground floor trimmed, whole
    figure kept), and rendered at its natural ratio so the headline still
    clears the fold. */
 .hero-scene img {
@@ -973,7 +975,7 @@ h2 {
   margin: 0 8px;
 }
 
-/* Hero: one of the app's painted scenes, shown whole (3:2). Cropping to a
+/* Hero: one of the app's photo scenes, shown whole (3:2). Cropping to a
    strip cuts heads off — every scene composes its figures mid-frame. */
 .post-hero {
   margin: 0 0 32px;

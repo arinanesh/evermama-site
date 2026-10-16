@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EverMama site copy review</title>
+    <style>
+      :root { --paper:#fdfcfa; --ink:#3d2e1f; --muted:#6e5640; --line:#dccbae; --old:#f8e6dd; --new:#eaf1df; --accent:#9b4930; }
+      * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.5 Georgia,serif; }
+      header, main { max-width:1100px; margin:auto; padding:26px 22px; } h1 { font-size:38px; margin:0 0 6px; } .sub { color:var(--muted); max-width:760px; }
+      .notice { margin-top:18px; padding:12px 14px; background:#f5efdf; border-left:3px solid var(--accent); color:var(--muted); }
+      .item { border-top:1px solid var(--line); padding:22px 0; } .item h2 { font-size:23px; margin:0 0 3px; } .where { color:var(--muted); font-size:14px; margin-bottom:12px; }
+      .diff { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .side { padding:14px; border-radius:6px; white-space:pre-wrap; } .old { background:var(--old); } .new { background:var(--new); }
+      .label { display:block; margin-bottom:7px; color:var(--muted); font:700 11px/1.2 system-ui,sans-serif; letter-spacing:.09em; text-transform:uppercase; }
+      .why { margin:10px 0 0; color:var(--muted); font-size:15px; } code { font:13px ui-monospace,monospace; }
+      .review-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; } button { border:1px solid var(--line); border-radius:999px; padding:7px 12px; background:var(--paper); color:var(--ink); font:600 13px system-ui,sans-serif; cursor:pointer; } button:hover { border-color:var(--accent); } button.selected { background:#3f6438; border-color:#3f6438; color:white; } .controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:15px; } #summary { color:var(--muted); font:14px system-ui,sans-serif; }
+      @media (max-width:700px) { .diff { grid-template-columns:1fr; } h1 { font-size:31px; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>EverMama site copy review</h1>
+      <p class="sub">A review-only pass using the EverMama voice: warm, concrete, and honest about real motherhood. No site source files have been changed.</p>
+      <p class="notice">Scope: homepage marketing copy and blog entry points. Privacy, deletion, and support copy are intentionally unchanged because accuracy matters more than a voice pass there.</p>
+      <div class="controls">
+        <button type="button" id="keep-all">Keep all current</button>
+        <button type="button" id="use-all">Use all proposed</button>
+        <button type="button" id="export">Export choices</button>
+        <button type="button" id="clear">Clear choices</button>
+        <span id="summary"></span>
+      </div>
+    </header>
+    <main>
+      <section class="item">
+        <h2>Hero lede</h2><div class="where"><code>index.html</code> · hero</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Maybe it's four squats while the bottle warms, or a glass of water when you open the fridge. You tie it to something you already do, and that's the part that makes it stick.</div><div class="side new"><span class="label">Proposed</span>Maybe it's four squats while the bottle warms, or a glass of water when you open the fridge. Tie it to something that already happens, so it has a real chance of happening again tomorrow.</div></div>
+        <p class="why">Keeps the lived-in examples and makes the benefit more concrete than “make it stick.”</p>
+      </section>
+      <section class="item">
+        <h2>How-it-works lede</h2><div class="where"><code>index.html</code> · how it works</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Every habit is drawn from longevity science and timed to your circadian rhythm — morning light, midday strength, evening quiet. Choose from the library, or write your own.</div><div class="side new"><span class="label">Proposed</span>Each habit has a reason behind it and a time of day when it fits best: morning light, an afternoon strength break, or a quieter evening. Pick one from the library, or make your own.</div></div>
+        <p class="why">Explains the feature without asking a tired reader to decode “circadian rhythm.”</p>
+      </section>
+      <section class="item">
+        <h2>Library card</h2><div class="where"><code>index.html</code> · “pick something small”</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Tap any habit and it walks you through the whole thing, and tells you in plain words why it's worth the minutes. Strength, mobility, sleep, pelvic floor, social connection, quiet attention.</div><div class="side new"><span class="label">Proposed</span>Open any habit for a few clear steps and the plain-English reason it matters. There are options for strength, sleep, mobility, pelvic health, stress, and feeling connected.</div></div>
+        <p class="why">Lists benefits in familiar language and gives the reader a clearer picture of what opens on tap.</p>
+      </section>
+      <section class="item">
+        <h2>Anchor card</h2><div class="where"><code>index.html</code> · “tie it to your day”</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Every habit gets tied to a moment that already happens in your day — after the morning feed, while the kettle boils — so you don't have to remember it on your own.</div><div class="side new"><span class="label">Proposed</span>Attach each habit to a moment already in your day, like after the morning feed or while the kettle boils. The moment becomes your reminder.</div></div>
+        <p class="why">Removes the em-dash rhythm and lands on the feature’s actual behavior.</p>
+      </section>
+      <section class="item">
+        <h2>Make-it-stick card</h2><div class="where"><code>index.html</code> · “make it stick”</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Every habit comes with notes on what usually gets in the way, and a fix for each. Try one, and the app checks back in a few days: did it stick?</div><div class="side new"><span class="label">Proposed</span>When a habit gets hard, start with the roadblock that sounds most like your day and try its small fix. The app checks back after a few missed days, at that habit’s usual time.</div></div>
+        <p class="why">Names the trigger and timing instead of describing a vague check-in.</p>
+      </section>
+      <section class="item">
+        <h2>Future-me card</h2><div class="where"><code>index.html</code> · “take the long view”</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>See the mother you'll become — shaped by every small habit you keep.</div><div class="side new"><span class="label">Proposed</span>See what your small habits are helping you do with your kid in the years ahead.</div></div>
+        <p class="why">Turns an abstract promise into a clear, parenting-scoped payoff.</p>
+      </section>
+      <section class="item">
+        <h2>“Why it works” section</h2><div class="where"><code>index.html</code> · note to the mama</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Ahead of you is the mama who lifts the kid onto her shoulders without a second thought, who picks up the late-night phone with something steady to say, who's setting the pace on the trail.
+
+Each practice carries a piece of her — the mother you're becoming.</div><div class="side new"><span class="label">Proposed</span>Picture the mom who can scoop up her kid without thinking twice, take a hard late-night call with something steady to say, and still set the pace on the trail.
+
+The small things you do now help her feel more like herself.</div></div>
+        <p class="why">Keeps the strong scenes but makes the conclusion sound more like a friend than a brand line.</p>
+      </section>
+      <section class="item">
+        <h2>Research heading</h2><div class="where"><code>index.html</code> · research section</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>none of this is guesswork</div><div class="side new"><span class="label">Proposed</span>what the research says</div></div>
+        <p class="why">States the point directly instead of relying on a negation.</p>
+      </section>
+      <section class="item">
+        <h2>Blog index lede</h2><div class="where"><code>blog/index.html</code></div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>Realistic ways to look after your health through motherhood, and how the small choices add up over the years.</div><div class="side new"><span class="label">Proposed</span>Realistic ways to care for your health through motherhood, one small habit at a time.</div></div>
+        <p class="why">Says the promise cleanly without leaning on the vague phrase “add up.”</p>
+      </section>
+      <section class="item">
+        <h2>Blog card summary</h2><div class="where"><code>blog/index.html</code> · story post</div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>A crying newborn, a sore knee, and one calm sentence from my husband. How a longevity course project got stripped down to something almost embarrassingly simple.</div><div class="side new"><span class="label">Proposed</span>A crying newborn, a sore knee, and one calm sentence from my husband. How that moment led to tiny habits that fit inside real motherhood.</div></div>
+        <p class="why">Carries the story’s emotional thread into a simpler, more reader-facing payoff.</p>
+      </section>
+      <section class="item">
+        <h2>Founder story</h2><div class="where"><code>blog/the-story-behind-evermama.html</code></div>
+        <div class="diff"><div class="side old"><span class="label">Current</span>The full founder story already matches the EverMama voice closely.</div><div class="side new"><span class="label">Proposed</span>Keep as written.</div></div>
+        <p class="why">It is the original voice reference: personal, specific, and clear. A rewrite would add motion without improving it.</p>
+      </section>
+    </main>
+    <script>
+      (function () {
+        var KEY = 'evermama-site-copy-review-v1';
+        var choices = JSON.parse(localStorage.getItem(KEY) || '{}');
+        var items = Array.prototype.slice.call(document.querySelectorAll('.item'));
+        var summary = document.getElementById('summary');
+
+        items.forEach(function (item, index) {
+          var title = item.querySelector('h2').textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+          item.dataset.choiceKey = (index + 1) + '-' + title;
+          var actions = document.createElement('div');
+          actions.className = 'review-actions';
+          var keep = document.createElement('button');
+          var use = document.createElement('button');
+          keep.type = use.type = 'button';
+          keep.textContent = 'Keep current';
+          use.textContent = 'Use proposed';
+          keep.addEventListener('click', function () { choose(item, 'current'); });
+          use.addEventListener('click', function () { choose(item, 'proposed'); });
+          actions.appendChild(keep);
+          actions.appendChild(use);
+          item.appendChild(actions);
+        });
+
+        function choose(item, value) {
+          choices[item.dataset.choiceKey] = value;
+          localStorage.setItem(KEY, JSON.stringify(choices));
+          render();
+        }
+
+        function render() {
+          items.forEach(function (item) {
+            var choice = choices[item.dataset.choiceKey];
+            var buttons = item.querySelectorAll('.review-actions button');
+            buttons[0].classList.toggle('selected', choice === 'current');
+            buttons[1].classList.toggle('selected', choice === 'proposed');
+          });
+          summary.textContent = Object.keys(choices).length + ' of ' + items.length + ' choices made';
+        }
+
+        document.getElementById('keep-all').addEventListener('click', function () {
+          items.forEach(function (item) { choices[item.dataset.choiceKey] = 'current'; });
+          localStorage.setItem(KEY, JSON.stringify(choices)); render();
+        });
+        document.getElementById('use-all').addEventListener('click', function () {
+          items.forEach(function (item) { choices[item.dataset.choiceKey] = 'proposed'; });
+          localStorage.setItem(KEY, JSON.stringify(choices)); render();
+        });
+        document.getElementById('clear').addEventListener('click', function () {
+          choices = {}; localStorage.removeItem(KEY); render();
+        });
+        document.getElementById('export').addEventListener('click', function () {
+          var output = { generatedAt: new Date().toISOString(), choices: choices };
+          var link = document.createElement('a');
+          link.href = URL.createObjectURL(new Blob([JSON.stringify(output, null, 2)], { type: 'application/json' }));
+          link.download = 'evermama-site-copy-choices.json';
+          link.click();
+          URL.revokeObjectURL(link.href);
+        });
+        render();
+      }());
+    </script>
+  </body>
+</html>

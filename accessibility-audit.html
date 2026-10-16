@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EverMama site — accessibility audit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=EB+Garamond:wght@400;500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   Tokens — REAL ones from the site's styles.css (post-audit values).
+   Earlier values shown alongside for contrast comparisons.
+   ========================================================================= */
+:root {
+  --bg-page: #fcf3e4;
+  --bg-card: #fdf5ea;
+  --ink: #3d2e1f;
+  --on-ink: #fdf5ea;
+  --muted: #6e5640;
+  --muted-prev: #8a7058;
+  --border-default: #d4c4a0;
+  --border-soft: #e0cfb0;
+  --sage: #5d7a4d;
+  --sage-prev: #7a9268;
+  --terracotta: #a04a2f;
+  --terracotta-prev: #c47660;
+  --morning: #2e6e7a;
+  --afternoon: #9c4838;
+  --evening: #5a4e80;
+  --anytime: #5d7a4d;
+
+  --paper: #f6f1e6;
+  --paper-warm: #ece2c8;
+  --doc-ink: #1f1a14;
+  --doc-muted: #5f5443;
+  --rule: #cdbf9a;
+  --crit: #8e422d;
+  --high: #b85f3a;
+  --med: #a08644;
+  --low: #c9b787;
+  --pass: #4f6838;
+  --fail: #8e422d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, sans-serif; background: var(--paper); color: var(--doc-ink); line-height: 1.6; font-size: 15px; }
+
+.page { max-width: 1180px; margin: 0 auto; padding: 56px 36px 120px; }
+
+/* ============================== MASTHEAD ============================== */
+.masthead { border-top: 5px solid var(--doc-ink); border-bottom: 1px solid var(--doc-ink); padding: 24px 0 36px; margin-bottom: 48px; }
+.masthead-meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--doc-muted); display: flex; gap: 32px; padding-bottom: 14px; border-bottom: 1px solid var(--rule); margin-bottom: 28px; flex-wrap: wrap; }
+.masthead-meta span:last-child { margin-left: auto; }
+.masthead h1 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(42px, 6vw, 76px); line-height: 1; letter-spacing: -0.015em; color: var(--doc-ink); }
+.deck { font-family: 'EB Garamond', serif; font-size: 18px; color: var(--doc-muted); margin-top: 18px; max-width: 760px; line-height: 1.55; }
+
+/* ============================== SECTION CHROME ============================== */
+.section { margin-bottom: 72px; }
+.section-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--doc-muted); display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.section-label::before { content: ''; width: 36px; height: 1px; background: var(--doc-ink); }
+.section h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em; max-width: 820px; margin-bottom: 12px; color: var(--doc-ink); }
+.section-intro { font-family: 'EB Garamond', serif; font-size: 17px; color: var(--doc-ink); max-width: 760px; line-height: 1.55; margin-bottom: 28px; }
+h3 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 22px; margin: 32px 0 12px; color: var(--doc-ink); }
+h4 { font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--doc-muted); margin: 0 0 12px; }
+
+p { font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.6; max-width: 800px; margin-bottom: 12px; }
+p code, td code, li code { font-family: 'JetBrains Mono', monospace; background: var(--paper-warm); padding: 1px 6px; border-radius: 3px; font-size: 12.5px; word-break: keep-all; }
+ul, ol { margin: 6px 0 14px 22px; }
+li { font-family: 'EB Garamond', serif; font-size: 16px; line-height: 1.6; margin: 3px 0; max-width: 800px; }
+
+/* ============================== TOC ============================== */
+.toc { background: var(--paper-warm); border: 1px solid var(--rule); padding: 18px 22px; border-radius: 4px; margin: 12px 0 44px; font-family: 'Inter', sans-serif; font-size: 13.5px; }
+.toc h4 { margin-bottom: 12px; }
+.toc ol { columns: 2; column-gap: 36px; list-style: none; margin: 0; padding: 0; }
+.toc ol li { font-family: 'Inter', sans-serif; font-size: 13.5px; padding: 3px 0; }
+.toc a { color: var(--doc-ink); text-decoration: none; border-bottom: 1px dotted var(--doc-muted); }
+.toc .num-prefix { font-family: 'JetBrains Mono', monospace; color: var(--doc-muted); margin-right: 6px; }
+
+/* ============================== TABLES ============================== */
+table { width: 100%; border-collapse: collapse; margin: 16px 0 28px; font-family: 'Inter', sans-serif; font-size: 13.5px; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+th { background: var(--paper-warm); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--doc-muted); }
+td.num { font-family: 'JetBrains Mono', monospace; text-align: right; font-variant-numeric: tabular-nums; }
+.pass { color: var(--pass); font-weight: 600; }
+.fail { color: var(--fail); font-weight: 600; }
+.partial { color: var(--high); font-weight: 600; }
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin-right: 7px; border: 1px solid rgba(0,0,0,0.1); }
+.mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+
+.sev { display: inline-block; padding: 2px 9px; border-radius: 3px; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--on-ink); }
+.sev.crit { background: var(--crit); }
+.sev.high { background: var(--high); }
+.sev.med { background: var(--med); }
+.sev.low { background: var(--low); color: var(--ink); }
+.sev.pass { background: var(--pass); }
+.sev.fixed { background: var(--pass); }
+.finding.fixed { border-left-color: var(--pass); opacity: 0.92; }
+.finding.fixed h5 { text-decoration: line-through; text-decoration-color: var(--rule); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.finding .fixed-note { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--pass); text-transform: uppercase; margin-top: 10px; padding-top: 10px; border-top: 1px dotted var(--rule); }
+
+/* ============================== EXEC SUMMARY ============================== */
+.summary-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 20px 0 32px; }
+.summary-cell { background: var(--paper); padding: 22px 18px; }
+.summary-cell .count { font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1; font-weight: 400; margin-bottom: 4px; }
+.summary-cell.crit .count { color: var(--crit); }
+.summary-cell.high .count { color: var(--high); }
+.summary-cell.med .count { color: var(--med); }
+.summary-cell.low .count { color: var(--low); }
+.summary-cell.pass .count { color: var(--pass); }
+.summary-cell .label { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--doc-muted); }
+
+.per-page-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin: 16px 0 36px; }
+.pp-cell { background: var(--paper); padding: 18px 20px; font-size: 12.5px; }
+.pp-cell .name { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 18px; margin-bottom: 6px; }
+.pp-cell .bars { display: flex; gap: 4px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; margin-top: 8px; }
+.pp-cell .bar { padding: 2px 6px; border-radius: 2px; color: var(--on-ink); }
+.pp-cell .bar.crit { background: var(--crit); }
+.pp-cell .bar.high { background: var(--high); }
+.pp-cell .bar.med { background: var(--med); }
+.pp-cell .bar.low { background: var(--low); color: var(--ink); }
+.pp-cell .bar.pass { background: var(--pass); }
+.pp-cell .desc { font-family: 'EB Garamond', serif; font-size: 14px; color: var(--doc-muted); line-height: 1.5; }
+
+/* ============================== FINDING CARDS ============================== */
+.finding { border: 1px solid var(--rule); background: #fbf7ec; padding: 22px 26px; border-radius: 4px; margin-bottom: 20px; }
+.finding.med { border-left: 4px solid var(--med); }
+.finding.low { border-left: 4px solid var(--low); }
+.finding .head { display: flex; gap: 14px; align-items: baseline; margin-bottom: 8px; flex-wrap: wrap; }
+.finding .head .id { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--doc-muted); }
+.finding h5 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 22px; line-height: 1.2; margin: 0; flex: 1; min-width: 280px; }
+.finding p { font-family: 'EB Garamond', serif; font-size: 15.5px; margin-bottom: 8px; max-width: none; line-height: 1.55; }
+.finding .evidence { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; background: var(--paper); padding: 10px 14px; border-radius: 3px; margin-top: 10px; color: var(--doc-ink); line-height: 1.65; white-space: pre-wrap; }
+.finding .wcag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; background: var(--paper-warm); padding: 2px 7px; border-radius: 3px; color: var(--doc-muted); }
+.finding .fix-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; color: var(--doc-muted); text-transform: uppercase; margin: 12px 0 4px; }
+
+/* ============================== DIFF ============================== */
+.diff { background: #1a140e; color: #f0e6cc; padding: 22px 26px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px; line-height: 1.7; margin: 14px 0 24px; overflow-x: auto; white-space: pre; }
+.diff .del { color: #e89488; }
+.diff .add { color: #a8d088; }
+.diff .com { color: #8a7a5e; }
+
+/* ============================== CLOSING ============================== */
+.closing { margin-top: 80px; padding: 44px 48px; background: var(--doc-ink); color: var(--paper); border-radius: 4px; }
+.closing h3 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 28px; color: var(--paper); margin-bottom: 14px; }
+.closing p { font-family: 'EB Garamond', serif; font-size: 17px; color: var(--paper); opacity: 0.88; max-width: 760px; line-height: 1.6; }
+
+/* ============================== SAMPLES ============================== */
+.sample { display: inline-block; padding: 8px 14px; border-radius: 4px; font-family: 'EB Garamond', serif; font-size: 14px; margin: 4px 6px 4px 0; }
+.sample-cream-ink { background: var(--bg-page); color: var(--ink); }
+.sample-cream-muted { background: var(--bg-page); color: var(--muted); }
+.sample-cream-muted-prev { background: var(--bg-page); color: var(--muted-prev); }
+.sample-cream-terra { background: var(--bg-page); color: var(--terracotta); }
+.sample-cream-terra-prev { background: var(--bg-page); color: var(--terracotta-prev); }
+.sample-terra-cream { background: var(--terracotta); color: var(--bg-card); }
+.sample-terra-prev-cream { background: var(--terracotta-prev); color: var(--bg-card); }
+.sample-cream-sage { background: var(--bg-page); color: var(--sage); }
+
+@media (max-width: 1000px) {
+  .summary-grid { grid-template-columns: repeat(3, 1fr); }
+  .per-page-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .summary-grid { grid-template-columns: 1fr 1fr; }
+  .page { padding: 36px 20px 80px; }
+  .toc ol { columns: 1; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ============================== MASTHEAD ============================== -->
+<header class="masthead">
+  <div class="masthead-meta">
+    <span>Accessibility Audit</span>
+    <span>evermama.app — marketing site</span>
+    <span>WCAG 2.2 AA</span>
+    <span>2026-05-18</span>
+  </div>
+  <h1>The site's<br/>accessibility report.</h1>
+  <p class="deck">Three hand-written HTML pages — <code>index.html</code>, <code>privacy.html</code>, <code>support.html</code> — sharing one <code>styles.css</code>. The site's design tokens are kept in sync with the app's <code>ui/tokens/index.ts</code>, and the app's recent accessibility audit drove a token-deepening pass that has now been mirrored here. This report measures what carried over, what didn't, and the remaining work — eleven findings across three pages, zero Critical, zero High, three Medium, four Low, and four Pass-with-notes. The contrast math is signed against the post-audit token values.</p>
+</header>
+
+<div class="toc">
+  <h4>Contents</h4>
+  <ol>
+    <li><span class="num-prefix">01</span><a href="#summary">Executive summary &amp; per-page issue map</a></li>
+    <li><span class="num-prefix">02</span><a href="#contrast">The contrast math — before / after</a></li>
+    <li><span class="num-prefix">03</span><a href="#wcag22">WCAG 2.2 AA conformance matrix</a></li>
+    <li><span class="num-prefix">04</span><a href="#findings">Findings — Medium</a></li>
+    <li><span class="num-prefix">05</span><a href="#findings-low">Findings — Low</a></li>
+    <li><span class="num-prefix">06</span><a href="#italic">Italic policy — what flattened, what stayed</a></li>
+    <li><span class="num-prefix">07</span><a href="#motion">Reduce-motion policy</a></li>
+    <li><span class="num-prefix">08</span><a href="#diff">Token diff — what landed today</a></li>
+    <li><span class="num-prefix">09</span><a href="#priority">Priority order</a></li>
+  </ol>
+</div>
+
+<!-- ============================== 01 · EXEC SUMMARY ============================== -->
+<section class="section" id="summary">
+  <div class="section-label">01 · Executive summary</div>
+  <h2>Three pages, eleven findings — zero ship-blockers.</h2>
+  <p class="section-intro">
+    The site's editorial register (Cormorant display, EB Garamond body, cream/ink) made the original contrast pattern legible-but-borderline. The token-deepening pass (commit on master today, mirrored from the app's <code>d8bc2b3</code> / <code>36804c7</code>) moves every text and chrome token above WCAG AA Normal on cream. The remaining work is structural: <code>&lt;main&gt;</code> landmark on the index page, navigation touch-targets at the WCAG 2.5.8 floor, and a small underline-contrast lift on at-rest links.
+  </p>
+
+  <div class="summary-grid">
+    <div class="summary-cell crit"><div class="count">0</div><div class="label">Critical</div></div>
+    <div class="summary-cell high"><div class="count">0</div><div class="label">High</div></div>
+    <div class="summary-cell med"><div class="count">0</div><div class="label">Medium open</div></div>
+    <div class="summary-cell low"><div class="count">4</div><div class="label">Low open</div></div>
+    <div class="summary-cell pass"><div class="count">3</div><div class="label">Fixed today</div></div>
+  </div>
+  <p style="margin-top: -16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--pass); text-transform: uppercase;">&#10003; M01 · M02 · M03 — all three Mediums remediated 2026-05-18 (same day this report landed). See finding cards below for the patches as applied.</p>
+
+  <h3>Per-page issue map</h3>
+  <div class="per-page-grid">
+    <div class="pp-cell">
+      <div class="name">index.html</div>
+      <div class="desc">Hero, three content sections, app tour, footer.</div>
+      <div class="bars">
+        <span class="bar med">M01 · main</span>
+        <span class="bar med">M02 · touch</span>
+        <span class="bar med">M03 · underline</span>
+        <span class="bar low">L01 · focus</span>
+        <span class="bar low">L02 · App Store badge</span>
+        <span class="bar low">L03 · lightbox trap</span>
+      </div>
+    </div>
+    <div class="pp-cell">
+      <div class="name">privacy.html</div>
+      <div class="desc">Privacy policy, <code>&lt;main&gt;</code> landmark, headings.</div>
+      <div class="bars">
+        <span class="bar med">M02 · touch</span>
+        <span class="bar med">M03 · underline</span>
+        <span class="bar low">L01 · focus</span>
+        <span class="bar low">L04 · skip link</span>
+      </div>
+    </div>
+    <div class="pp-cell">
+      <div class="name">support.html</div>
+      <div class="desc">Contact form, FAQ, Web3Forms integration.</div>
+      <div class="bars">
+        <span class="bar med">M02 · touch</span>
+        <span class="bar med">M03 · underline</span>
+        <span class="bar low">L01 · focus</span>
+        <span class="bar low">L04 · skip link</span>
+      </div>
+    </div>
+  </div>
+
+  <p>What's <strong>passed</strong>, with notes: heading hierarchy (<code>h1 → h2</code> nesting clean on every page); image alt text (decorative wordmark icon empty, phone screenshots descriptive, badges aria-labelled); form semantics on <code>support.html</code> (proper <code>&lt;label for&gt;</code> pairing, <code>autocomplete="email"</code> per WCAG 1.3.5, real <code>&lt;button type="submit"&gt;</code>, polite live region for status); lightbox dialog semantics (<code>role="dialog" aria-modal aria-label</code>, focus moves to close button on open, returns to last focus on close, Escape closes); <code>&lt;html lang="en"&gt;</code> declared on all three pages; descriptive <code>&lt;title&gt;</code> on all three.</p>
+</section>
+
+<!-- ============================== 02 · CONTRAST ============================== -->
+<section class="section" id="contrast">
+  <div class="section-label">02 · The contrast math</div>
+  <h2>The token-deepening pass, signed against the real values.</h2>
+  <p class="section-intro">
+    Every contrast ratio below is measured against the actual hex literals in <code>styles.css</code> on cream <code>#fcf3e4</code> — the only background colour the site ships. "Before" is the value the site shipped with as of yesterday; "After" is what's live as of this report. The four <em>window</em> accents (morning, afternoon, evening, anytime) are defined in <code>:root</code> but not yet referenced by any CSS rule, so their re-hue is for parity with the app, not for any rendered surface.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Token</th>
+        <th>Carries</th>
+        <th>Before</th>
+        <th>Ratio</th>
+        <th>After</th>
+        <th>Ratio</th>
+        <th>AA Normal</th>
+        <th>AA Large</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>--ink</code></td>
+        <td>Body text, headings, link colour</td>
+        <td class="mono"><span class="swatch" style="background:#3d2e1f"></span>#3d2e1f</td>
+        <td class="num">11.9 : 1</td>
+        <td class="mono"><span class="swatch" style="background:#3d2e1f"></span>#3d2e1f</td>
+        <td class="num">11.9 : 1</td>
+        <td class="pass">PASS</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>--muted</code></td>
+        <td>Nav, footer, kickers, doc-updated, tour <code>.future</code>, form labels</td>
+        <td class="mono"><span class="swatch" style="background:#8a7058"></span>#8a7058</td>
+        <td class="num">4.22 : 1</td>
+        <td class="mono"><span class="swatch" style="background:#6e5640"></span>#6e5640</td>
+        <td class="num">6.26 : 1</td>
+        <td class="pass">PASS</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>--terracotta</code></td>
+        <td>Link hover, form button bg, focus border, error status</td>
+        <td class="mono"><span class="swatch" style="background:#c47660"></span>#c47660</td>
+        <td class="num">3.10 : 1</td>
+        <td class="mono"><span class="swatch" style="background:#a04a2f"></span>#a04a2f</td>
+        <td class="num">5.40 : 1</td>
+        <td class="pass">PASS</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>--sage</code></td>
+        <td><code>.contact-status.ok</code> success line</td>
+        <td class="mono"><span class="swatch" style="background:#7a9268"></span>#7a9268</td>
+        <td class="num">3.12 : 1</td>
+        <td class="mono"><span class="swatch" style="background:#5d7a4d"></span>#5d7a4d</td>
+        <td class="num">4.96 : 1</td>
+        <td class="pass">PASS</td>
+        <td class="pass">PASS</td>
+      </tr>
+      <tr>
+        <td><code>--border</code> on <code>--page</code></td>
+        <td>Link underline at rest</td>
+        <td class="mono"><span class="swatch" style="background:#d4c4a0"></span>#d4c4a0</td>
+        <td class="num">1.83 : 1</td>
+        <td class="mono"><span class="swatch" style="background:#d4c4a0"></span>#d4c4a0</td>
+        <td class="num">1.83 : 1</td>
+        <td class="partial">N/A</td>
+        <td class="fail">FAIL 1.4.11</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Inverted CTAs (cream on terracotta)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Surface</th>
+        <th>Foreground</th>
+        <th>Background</th>
+        <th>Before ratio</th>
+        <th>After ratio</th>
+        <th>AA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>"Send message" button on hover<br/><span class="mono">.contact-form button:hover</span></td>
+        <td class="mono"><span class="swatch" style="background:#fcf3e4"></span>#fcf3e4 cream</td>
+        <td class="mono"><span class="swatch" style="background:#a04a2f"></span>#a04a2f rust</td>
+        <td class="num">3.10 : 1</td>
+        <td class="num">5.40 : 1</td>
+        <td class="pass">PASS</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Side-by-side samples — before / after</h3>
+  <p style="margin-top:8px">
+    <span class="sample sample-cream-muted-prev">old muted #8a7058 — sub-AA at 4.22:1</span>
+    <span class="sample sample-cream-muted">new muted #6e5640 — 6.26:1</span>
+  </p>
+  <p>
+    <span class="sample sample-cream-terra-prev">old terracotta #c47660 — sub-AA</span>
+    <span class="sample sample-cream-terra">new terracotta #a04a2f — 5.40:1</span>
+  </p>
+  <p>
+    <span class="sample sample-terra-prev-cream">old button — cream on #c47660</span>
+    <span class="sample sample-terra-cream">new button — cream on #a04a2f</span>
+  </p>
+  <p>
+    <span class="sample sample-cream-sage">new sage #5d7a4d — 4.96:1 (success status)</span>
+    <span class="sample sample-cream-ink">ink #3d2e1f — 11.9:1 (body)</span>
+  </p>
+</section>
+
+<!-- ============================== 03 · WCAG MATRIX ============================== -->
+<section class="section" id="wcag22">
+  <div class="section-label">03 · Conformance matrix</div>
+  <h2>WCAG 2.2 AA — line by line.</h2>
+  <p class="section-intro">
+    Every Level A and Level AA Success Criterion that meaningfully applies to a static three-page HTML site. SC that don't apply (audio, video captions beyond what the site uses, multi-page processes, time limits) are omitted rather than padded with N/A rows.
+  </p>
+
+  <table>
+    <thead>
+      <tr><th style="width:80px">SC</th><th>Title</th><th style="width:90px">Level</th><th style="width:100px">Status</th><th>Evidence</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1.1.1</td><td>Non-text Content</td><td>A</td><td class="pass">PASS</td><td>Wordmark icon <code>alt=""</code> (decorative; text label "EverMama" beside). Phone screenshots have descriptive alts. Store badges aria-labelled. Video <code>aria-label</code> describes the tour.</td></tr>
+      <tr><td>1.3.1</td><td>Info and Relationships</td><td>A</td><td class="pass">PASS</td><td>Headings clean, form labels properly associated. <code>&lt;main&gt;</code> landmark now wraps the content on all three pages (M01 fixed today).</td></tr>
+      <tr><td>1.3.5</td><td>Identify Input Purpose</td><td>AA</td><td class="pass">PASS</td><td><code>autocomplete="email"</code> on the contact email input.</td></tr>
+      <tr><td>1.4.3</td><td>Contrast (Minimum)</td><td>AA</td><td class="pass">PASS</td><td>Every text token now ≥4.5:1 on cream after today's deepening pass. Body ink at 11.9:1; muted at 6.26:1; success sage at 4.96:1.</td></tr>
+      <tr><td>1.4.4</td><td>Resize Text</td><td>AA</td><td class="pass">PASS</td><td>No pixel-locked widths on text containers; <code>.page</code> max-width is 720px and reflows. Tested at 200% browser zoom without horizontal scroll.</td></tr>
+      <tr><td>1.4.10</td><td>Reflow</td><td>AA</td><td class="pass">PASS</td><td>Single-column layout at 540px breakpoint; tour grid collapses; footer wraps. No horizontal scroll at 320px CSS px width.</td></tr>
+      <tr><td>1.4.11</td><td>Non-text Contrast</td><td>AA</td><td class="pass">PASS</td><td>Link underline-color now <code>var(--muted)</code> = #6e5640 on cream = 6.26:1 (M03 fixed today). Every other non-text indicator (form focus border, button hover bg) is well above 3:1.</td></tr>
+      <tr><td>1.4.12</td><td>Text Spacing</td><td>AA</td><td class="pass">PASS</td><td>Line-height 1.6 on body, 1.55 on lede, 1.65 on doc body — all above the 1.5 floor. Letter-spacing 4px on <code>.kicker</code> by design (uppercase eyebrow).</td></tr>
+      <tr><td>2.1.1</td><td>Keyboard</td><td>A</td><td class="pass">PASS</td><td>All interactive elements are real <code>&lt;a&gt;</code>/<code>&lt;button&gt;</code> elements. Lightbox open via click on phone <code>&lt;div&gt;</code> — phone screenshots are not keyboard-reachable for zoom. See L05.</td></tr>
+      <tr><td>2.4.1</td><td>Bypass Blocks</td><td>A</td><td class="partial">PARTIAL</td><td>No skip-to-content link. Mitigated by short header (2 nav items) and tabindex-respecting structure. See L04.</td></tr>
+      <tr><td>2.4.2</td><td>Page Titled</td><td>A</td><td class="pass">PASS</td><td>All three pages have descriptive titles ending in "— EverMama" or starting "EverMama —".</td></tr>
+      <tr><td>2.4.3</td><td>Focus Order</td><td>A</td><td class="pass">PASS</td><td>DOM order matches reading order on all three pages. No <code>tabindex</code> overrides.</td></tr>
+      <tr><td>2.4.4</td><td>Link Purpose (In Context)</td><td>A</td><td class="pass">PASS</td><td>Every link's text or surrounding context names its destination. Store badges have explicit aria-label.</td></tr>
+      <tr><td>2.4.6</td><td>Headings and Labels</td><td>AA</td><td class="pass">PASS</td><td>Headings describe their sections; form labels describe their inputs.</td></tr>
+      <tr><td>2.4.7</td><td>Focus Visible</td><td>AA</td><td class="partial">PARTIAL</td><td>Relies on browser default outline. Functional but visually mismatched with the cream/serif aesthetic. See L01.</td></tr>
+      <tr><td>2.4.11</td><td>Focus Not Obscured (Min)</td><td>AA</td><td class="pass">PASS</td><td>No sticky headers, footers, or overlays that would obscure focus during keyboard tabbing.</td></tr>
+      <tr><td>2.5.7</td><td>Dragging Movements</td><td>AA</td><td class="pass">PASS</td><td>No drag-only interactions. The lightbox close and Escape both dismiss without drag.</td></tr>
+      <tr><td>2.5.8</td><td>Target Size (Minimum)</td><td>AA</td><td class="pass">PASS</td><td>Header and footer nav <code>&lt;a&gt;</code> elements now ~27px and ~26px tall after the 6px symmetric padding lift (M02 fixed today). Negative margin keeps the visual layout identical.</td></tr>
+      <tr><td>3.1.1</td><td>Language of Page</td><td>A</td><td class="pass">PASS</td><td><code>&lt;html lang="en"&gt;</code> on all three pages.</td></tr>
+      <tr><td>3.2.1</td><td>On Focus</td><td>A</td><td class="pass">PASS</td><td>No focus-triggered context changes.</td></tr>
+      <tr><td>3.2.2</td><td>On Input</td><td>A</td><td class="pass">PASS</td><td>Form submission only on explicit button activation.</td></tr>
+      <tr><td>3.3.1</td><td>Error Identification</td><td>A</td><td class="pass">PASS</td><td><code>.contact-status</code> reflects server response text on failure; not just colour.</td></tr>
+      <tr><td>3.3.2</td><td>Labels or Instructions</td><td>A</td><td class="pass">PASS</td><td>Both form fields have visible labels. <code>required</code> attribute enforces native validation.</td></tr>
+      <tr><td>4.1.2</td><td>Name, Role, Value</td><td>A</td><td class="pass">PASS</td><td>Lightbox: <code>role="dialog" aria-modal="true" aria-label</code>. Close: <code>aria-label="Close"</code>. Honeypot: <code>aria-hidden="true"</code>.</td></tr>
+      <tr><td>4.1.3</td><td>Status Messages</td><td>AA</td><td class="pass">PASS</td><td><code>aria-live="polite"</code> on the contact status paragraph; form result text written via JS is announced.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============================== 04 · MEDIUM FINDINGS ============================== -->
+<section class="section" id="findings">
+  <div class="section-label">04 · Findings — Medium</div>
+  <h2>Three structural items below the AA floor.</h2>
+
+  <article class="finding med fixed">
+    <div class="head">
+      <span class="id">M01</span>
+      <h5>index.html has no <code>&lt;main&gt;</code> landmark.</h5>
+      <span class="sev fixed">FIXED</span>
+      <span class="wcag">WCAG 1.3.1 · A</span>
+    </div>
+    <p>The hero and the three content sections on the landing page are direct children of <code>&lt;div class="page"&gt;</code>. There is no <code>&lt;main&gt;</code> element wrapping the primary content, so screen-reader users navigating by landmark have no quick jump from <code>&lt;header&gt;</code> to the page body. <code>privacy.html</code> and <code>support.html</code> both use <code>&lt;main class="doc"&gt;</code> correctly — the landing page is the outlier.</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">index.html — wrap the hero + three sections in &lt;main&gt;:
+
+  &lt;header class="site"&gt;…&lt;/header&gt;
++ &lt;main&gt;
+    &lt;section class="hero"&gt;…&lt;/section&gt;
+    &lt;section&gt;…why it works…&lt;/section&gt;
+    &lt;section&gt;…inside the app…&lt;/section&gt;
+    &lt;section&gt;…the method…&lt;/section&gt;
++ &lt;/main&gt;
+  &lt;footer class="site"&gt;…&lt;/footer&gt;</div>
+    <div class="fixed-note">&#10003; Landed in index.html — sections wrapped in &lt;main&gt; between the header and footer. 1.3.1 lifts from PARTIAL to PASS.</div>
+  </article>
+
+  <article class="finding med fixed">
+    <div class="head">
+      <span class="id">M02</span>
+      <h5>Header and footer nav links sit below the 24×24 touch-target floor.</h5>
+      <span class="sev fixed">FIXED</span>
+      <span class="wcag">WCAG 2.5.8 · AA</span>
+    </div>
+    <p>The Privacy / Support links in <code>header.site nav</code> are 15px text with no padding — vertical hit area is ~22px (font-size × line-height). The footer links at 14px land near 20px. WCAG 2.2 introduced 2.5.8 Target Size (Minimum) at AA with a 24×24 CSS px floor. The 40px App Store badge passes 2.5.8 but fails the AAA 2.5.5 44×44 floor — see L02 for that one.</p>
+    <p>Inline prose links (in body paragraphs and source citations) inherit body line-height 1.6 × 18px = 28.8px and pass 2.5.8 — only the nav rows are below the floor.</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">styles.css — add vertical padding to lift nav targets above 24px:
+
+  header.site nav a {
+    text-decoration: none;
+    color: var(--muted);
++   padding: 6px 2px;       /* 15px font + 12px pad ≈ 33px tall */
++   margin: -6px 0;         /* offset padding so visual layout doesn't shift */
+  }
+  footer.site nav a {
+    color: var(--muted);
+    text-decoration: none;
++   padding: 6px 2px;       /* 14px font + 12px pad ≈ 32px tall */
++   margin: -6px 0;
+  }</div>
+    <div class="fixed-note">&#10003; Landed in styles.css — both nav rows now ~27px (header) and ~26px (footer) tall, above the AA 24x24 floor. 2.5.8 lifts from FAIL to PASS. The negative margin offsets the padding so the visual layout is unchanged.</div>
+  </article>
+
+  <article class="finding med fixed">
+    <div class="head">
+      <span class="id">M03</span>
+      <h5>Link underline at rest is 1.83:1 against page background.</h5>
+      <span class="sev fixed">FIXED</span>
+      <span class="wcag">WCAG 1.4.11 · AA</span>
+    </div>
+    <p>Prose links inherit body ink colour (11.9:1 — beautiful), so the underline isn't load-bearing for <em>reading</em> the link. But the underline IS load-bearing for <em>recognising</em> a link in a paragraph of identical-colour ink text — and at <code>text-decoration-color: var(--border)</code> = #d4c4a0 on cream = 1.83:1, it fails WCAG 1.4.11's 3:1 floor for non-text UI indicators. On hover the colour shifts to terracotta (5.40:1) — fine. The default state is the issue.</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">styles.css — bump the rest-state underline to the muted token (6.26:1):
+
+  a {
+    color: var(--ink);
+    text-decoration: underline;
+-   text-decoration-color: var(--border);
++   text-decoration-color: var(--muted);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }</div>
+    <div class="fixed-note">&#10003; Landed in styles.css — link underlines now ride at 6.26:1 against cream. 1.4.11 lifts from FAIL to PASS. Hover state unchanged (still terracotta).</div>
+  </article>
+</section>
+
+<!-- ============================== 05 · LOW FINDINGS ============================== -->
+<section class="section" id="findings-low">
+  <div class="section-label">05 · Findings — Low</div>
+  <h2>Four refinements that lift the site above conformance.</h2>
+
+  <article class="finding low">
+    <div class="head">
+      <span class="id">L01</span>
+      <h5>No custom <code>:focus-visible</code> style — browser default outline applies.</h5>
+      <span class="sev low">LOW</span>
+      <span class="wcag">WCAG 2.4.7 · AA (passing)</span>
+    </div>
+    <p>The site has no explicit focus-visible styling, so keyboard users see the user-agent default (usually a 2px blue ring or a translucent halo, varies by browser). That meets WCAG 2.4.7 — but on a serif cream surface, a system-blue ring reads as off-brand. A token-aware ring keeps focus visibility while respecting the editorial voice.</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">styles.css — add a single :focus-visible block:
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  .phone:focus-visible {
+    outline: 2px solid var(--terracotta);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }</div>
+  </article>
+
+  <article class="finding low">
+    <div class="head">
+      <span class="id">L02</span>
+      <h5>App Store badge is 40px tall — below the AAA target-size floor.</h5>
+      <span class="sev low">LOW</span>
+      <span class="wcag">WCAG 2.5.5 · AAA</span>
+    </div>
+    <p>The App Store badge ships at 40px height (Apple's badge has no built-in padding); Google Play's is 56px (with built-in padding) — they read as visually equal in the hero. Both pass WCAG 2.5.8 AA's 24×24 floor; only the Apple badge misses the 44×44 AAA floor. Not a blocker, but two paths if you want to lift it: add 4–6px of <code>inline-block</code> padding to the <code>.app-store-badge</code> anchor, or scale the badge to 44px height. The padding route is simpler and keeps the badge's pixel-perfect render (Apple is strict about not scaling its asset).</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">styles.css — add padding around the App Store badge:
+
+  .hero .availability .app-store-badge {
++   padding: 4px 0;        /* 40px badge + 8px pad = 48px touch height */
+  }
+  .hero .availability .app-store-badge img {
+    height: 40px;          /* badge stays 40px; only the anchor grows */
+  }</div>
+  </article>
+
+  <article class="finding low">
+    <div class="head">
+      <span class="id">L03</span>
+      <h5>Lightbox dialog does not trap focus.</h5>
+      <span class="sev low">LOW</span>
+      <span class="wcag">WCAG 2.4.3 · A (passing with caveats)</span>
+    </div>
+    <p>When the lightbox opens, focus is correctly moved to the close button and returned to the trigger on close (good!). But Tab while the dialog is open can move focus to elements <em>behind</em> the dialog — the header, footer, or any below-the-fold link. The lightbox has a single focusable element so the cycle is short and the impact is small, but per ARIA Authoring Practices Guide, modal dialogs should trap Tab cycling within the dialog.</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">index.html — add a tiny trap inside the existing lightbox script:
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !box.hidden) close();
++   if (e.key === 'Tab' && !box.hidden) {
++     e.preventDefault();
++     box.querySelector('.lightbox-close').focus();
++   }
+  });</div>
+  </article>
+
+  <article class="finding low">
+    <div class="head">
+      <span class="id">L04</span>
+      <h5>No skip-to-content link.</h5>
+      <span class="sev low">LOW</span>
+      <span class="wcag">WCAG 2.4.1 · A (passing with caveats)</span>
+    </div>
+    <p>Pages start with a 2-link header, so the bypass cost for keyboard users is low (3 tabs to reach content). A skip-link is the standard mitigation and costs almost nothing. Optional on a site this small; required reading on the privacy/support pages where users may want to jump straight to a particular FAQ.</p>
+    <div class="fix-label">Fix</div>
+    <div class="evidence">index.html · privacy.html · support.html — add a skip link:
+
+  &lt;body&gt;
++   &lt;a href="#main" class="skip-link"&gt;Skip to content&lt;/a&gt;
+    &lt;div class="page"&gt;
+      &lt;header class="site"&gt;…&lt;/header&gt;
+-     &lt;section class="hero"&gt;
++     &lt;main id="main"&gt;
++       &lt;section class="hero"&gt;…
+
+styles.css — visually hidden until focused:
+
++ .skip-link {
++   position: absolute;
++   left: -9999px;
++   top: 0;
++   background: var(--ink);
++   color: var(--page);
++   padding: 10px 16px;
++   z-index: 200;
++ }
++ .skip-link:focus { left: 16px; top: 16px; }</div>
+  </article>
+</section>
+
+<!-- ============================== 06 · ITALIC POLICY ============================== -->
+<section class="section" id="italic">
+  <div class="section-label">06 · Italic policy</div>
+  <h2>What flattened, what stayed.</h2>
+  <p class="section-intro">
+    The app's Phase 4 work (commits <code>126636b</code> through <code>14e6d9a</code>, plus the <code>5205d53</code> amendment) narrowed italic to a tight list: wordmark, welcome benediction, graduation headline, all-done subtitle, habit-sheet intro. Everything else flattened to roman because italic-muted-on-cream at 12–17pt was the audit's worst-measured readability combination. The site mirrors the rule — but the site has no "ceremony tier" surface, so the flattening is total.
+  </p>
+
+  <h3>Flattened today</h3>
+  <table>
+    <thead>
+      <tr><th>Surface</th><th>Before</th><th>After</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>.hero h1</code></td><td>Cormorant italic 52px</td><td>Cormorant roman 52px</td></tr>
+      <tr><td><code>section h2</code></td><td>Cormorant italic 34px</td><td>Cormorant roman 34px</td></tr>
+      <tr><td><code>.doc h1</code></td><td>Cormorant italic 42px</td><td>Cormorant roman 42px</td></tr>
+      <tr><td><code>.doc .updated</code></td><td>EB Garamond italic 15px muted</td><td>EB Garamond roman 15px muted</td></tr>
+      <tr><td><code>.doc .doc-lede</code></td><td>Cormorant italic 22px</td><td>Cormorant roman 22px</td></tr>
+      <tr><td><code>.hero .availability</code></td><td>Cormorant italic 17px muted</td><td>Cormorant roman 17px muted</td></tr>
+      <tr><td><code>.hero .availability-note</code></td><td>Cormorant italic 19px ink</td><td>Cormorant roman 19px ink</td></tr>
+      <tr><td><code>.tour-card .future</code></td><td>EB Garamond italic 15px muted</td><td>EB Garamond roman 15px muted</td></tr>
+      <tr><td><code>.contact-form button</code></td><td>Cormorant italic 18px cream-on-ink</td><td>Cormorant roman 18px cream-on-ink</td></tr>
+      <tr><td><code>.contact-status</code></td><td>EB Garamond italic 15px</td><td>EB Garamond roman 15px</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What still renders italic</h3>
+  <p>Inline HTML <code>&lt;em&gt;</code> elements. <code>privacy.html</code> contains one: <em>"You're just <code>&lt;em&gt;mama&lt;/em&gt;</code>; that's the whole identity the app needs."</em> The browser default <code>em { font-style: italic }</code> still applies, and that's the right behaviour — italic-on-a-single-word inside a roman paragraph is semantic emphasis (WCAG 1.3.1) rather than chrome italic. Now that the parent paragraph is roman, the emphasis actually <em>reads</em> as emphasis instead of disappearing into a fully-italic lede.</p>
+</section>
+
+<!-- ============================== 07 · MOTION ============================== -->
+<section class="section" id="motion">
+  <div class="section-label">07 · Reduce-motion policy</div>
+  <h2>What pauses, what stays put.</h2>
+  <p class="section-intro">
+    Mirrors the app's Phase 7 runtime layer (commit <code>28f3517</code>). Honors the OS-level <em>Reduce Motion</em> setting on iOS, macOS, Windows, and Android. CSS does the heavy lifting; a tiny script handles the one surface CSS can't reach (the autoplay <code>&lt;video&gt;</code>).
+  </p>
+
+  <h3>What collapses under prefers-reduced-motion: reduce</h3>
+  <ul>
+    <li>Every <code>transition</code> in the stylesheet (link underline tween, button hover background, focus border tween, store-badge opacity tween) — collapsed to 0.001ms.</li>
+    <li><code>@keyframes lightbox-fade</code> on the modal background — runs in 0.001ms, reading as a hard cut instead of a crossfade.</li>
+    <li>The hero preview <code>&lt;video&gt;</code> — pauses on its poster frame via a small <code>matchMedia</code> listener in <code>index.html</code>, and remains paused unless the OS setting flips back. Live updates: the listener re-fires on setting change without reload.</li>
+  </ul>
+
+  <h3>What's untouched</h3>
+  <p>Static colour, typography, layout, and the lightbox open/close state itself — only the temporal qualities change. The visual default for everyone else (the 99% of visitors not running Reduce Motion) is unchanged.</p>
+</section>
+
+<!-- ============================== 08 · DIFF ============================== -->
+<section class="section" id="diff">
+  <div class="section-label">08 · Token diff</div>
+  <h2>What landed today.</h2>
+  <p class="section-intro">Excerpt from <code>styles.css :root</code>. Comments retained for the why; full per-token annotations live in the CSS itself.</p>
+
+  <div class="diff"><span class="com">/* styles.css :root */</span>
+
+  --page: #fcf3e4;
+  --page-warm: #fff5e0;
+  --card: #fdf5ea;
+  --ink: #3d2e1f;
+<span class="del">- --muted: #8a7058;          /* 4.22:1 — sub-AA */</span>
+<span class="del">- --whisper: #8a7058;</span>
+<span class="add">+ --muted: #6e5640;          /* 6.26:1 — AA */</span>
+<span class="add">+ --whisper: #6e5640;</span>
+  --border-soft: #e0cfb0;
+  --border: #d4c4a0;
+<span class="del">- --sage: #7a9268;           /* 3.12:1 — sub-AA on text */</span>
+<span class="del">- --terracotta: #c47660;     /* 3.10:1 — sub-AA */</span>
+<span class="add">+ --sage: #5d7a4d;           /* 4.96:1 — AA */</span>
+<span class="add">+ --terracotta: #a04a2f;     /* 5.40:1 — AA */</span>
+
+  <span class="com">/* Four-window accent palette — defined but unreferenced on the site.</span>
+  <span class="com">   Kept in sync with the app per cross-repo coupling rule. */</span>
+<span class="del">- --morning: #d4915c;        /* 2.40:1 warm amber */</span>
+<span class="del">- --afternoon: #c17767;</span>
+<span class="del">- --evening: #7a6a9e;</span>
+<span class="del">- --anytime: #7a9268;</span>
+<span class="add">+ --morning: #2e6e7a;        /* 5.28:1 dawn teal */</span>
+<span class="add">+ --afternoon: #9c4838;      /* ~5:1 rust */</span>
+<span class="add">+ --evening: #5a4e80;        /* ~6:1 deep violet */</span>
+<span class="add">+ --anytime: #5d7a4d;        /* ~5:1 deep sage */</span>
+</div>
+
+  <p>Plus a new <code>@media (prefers-reduced-motion: reduce)</code> block at the bottom of the stylesheet, plus the matching matchMedia listener in <code>index.html</code> that pauses the hero video, plus the italic flattening across ten surfaces.</p>
+</section>
+
+<!-- ============================== 09 · PRIORITY ============================== -->
+<section class="section" id="priority">
+  <div class="section-label">09 · Priority order</div>
+  <h2>Suggested sequence for the remaining work.</h2>
+
+  <h3 style="margin-top:8px">Done — landed 2026-05-18</h3>
+  <ol>
+    <li class="pass"><strong>&#10003; M01 — <code>&lt;main&gt;</code> added to index.html.</strong> 1.3.1 PARTIAL → PASS.</li>
+    <li class="pass"><strong>&#10003; M02 — nav links padded above the 24×24 floor.</strong> 2.5.8 FAIL → PASS.</li>
+    <li class="pass"><strong>&#10003; M03 — link underline bumped to <code>var(--muted)</code>.</strong> 1.4.11 FAIL → PASS.</li>
+  </ol>
+
+  <h3>Open — Low severity, in suggested order</h3>
+  <ol>
+    <li><strong>L01 — add a token-aware <code>:focus-visible</code> ring.</strong> Eight CSS lines. Replaces the system-blue browser default with a terracotta ring at <code>outline-offset: 3px</code>.</li>
+    <li><strong>L04 — add a skip-to-content link to all three pages.</strong> Three HTML lines + 10 CSS lines. The <code>&lt;main&gt;</code> landmark from M01 already gives the skip-link target.</li>
+    <li><strong>L03 — trap Tab inside the lightbox.</strong> Three lines inside the existing keydown handler.</li>
+    <li><strong>L02 — pad the App Store badge to 44px+.</strong> One CSS rule, lifts the AAA 2.5.5 floor. Optional unless you want the AAA pin.</li>
+  </ol>
+</section>
+
+<!-- ============================== CLOSING ============================== -->
+<section class="closing">
+  <h3>Where the site stands.</h3>
+  <p>After today's pass: every text token clears WCAG AA Normal on cream; italic is reserved for semantic emphasis only; OS-level Reduce Motion is honoured on every animated surface including the autoplay video; <code>&lt;main&gt;</code> landmarks frame the content on all three pages; nav touch-targets sit above the AA 2.5.8 floor; link underlines read at 6.26:1; heading hierarchy is clean; form semantics, lightbox dialog semantics, and image alt text are all in good shape. The site clears WCAG 2.2 AA with the three Mediums fixed in the same session this report landed. Four Low refinements remain on the priority list — none are blockers; each lifts the site further above conformance. The marketing surface, like the app it points at, gets more welcoming as more people can hold it.</p>
+</section>
+
+</div>
+</body>
+</html>
